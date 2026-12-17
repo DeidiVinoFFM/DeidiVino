@@ -1,6 +1,6 @@
 // Von DeidiVino lokal erzeugt. Nur freigegebene Weine mit Bestand werden veröffentlicht.
 export type Wine = { id:string; winery:string; region:string; name:string; vintage:number|string; availability:"Direkt verfügbar"|"Nur noch wenige Flaschen"|"Nur noch 1 Flasche"; price:number; volume:number; unitPrice:number; category:string; grape:string; style:string; profile:string; featured:boolean; };
-export const inventoryAsOf = "19.11.2026";
+export const inventoryAsOf = "17.12.2026";
 export const wines: Wine[] = [
   {
     "id": "W0151",
@@ -40,7 +40,7 @@ export const wines: Wine[] = [
     "region": "Pfalz",
     "name": "Black Print trocken 2023",
     "vintage": 2023,
-    "availability": "Direkt verfügbar",
+    "availability": "Nur noch wenige Flaschen",
     "price": 15.8,
     "volume": 0.75,
     "unitPrice": 21.07,
@@ -136,7 +136,7 @@ export const wines: Wine[] = [
     "region": "Rheinhessen",
     "name": "Appenheimer Weißburgunder & Chardonnay",
     "vintage": 2023,
-    "availability": "Direkt verfügbar",
+    "availability": "Nur noch wenige Flaschen",
     "price": 18.5,
     "volume": 0.75,
     "unitPrice": 24.67,
@@ -419,22 +419,6 @@ export const wines: Wine[] = [
     "featured": false
   },
   {
-    "id": "W0082",
-    "winery": "Weingut Christian Bamberger",
-    "region": "Nahe",
-    "name": "Riesling Vulkangestein Trocken",
-    "vintage": 2021,
-    "availability": "Nur noch 1 Flasche",
-    "price": 15.5,
-    "volume": 0.75,
-    "unitPrice": 20.67,
-    "category": "Weißwein",
-    "grape": "Riesling",
-    "style": "Trocken",
-    "profile": "Frisch & mineralisch",
-    "featured": false
-  },
-  {
     "id": "W0167",
     "winery": "Weingut Christian Bamberger",
     "region": "Nahe",
@@ -512,38 +496,6 @@ export const wines: Wine[] = [
     "grape": "Cuvée",
     "style": "Trocken",
     "profile": "Rund & charaktervoll",
-    "featured": false
-  },
-  {
-    "id": "W0099",
-    "winery": "Weingut Daniel Mattern",
-    "region": "Rheinhessen",
-    "name": "Dittelsheimer Chardonnay Reserve",
-    "vintage": 2021,
-    "availability": "Direkt verfügbar",
-    "price": 13.9,
-    "volume": 0.75,
-    "unitPrice": 18.53,
-    "category": "Weißwein",
-    "grape": "Chardonnay",
-    "style": "Trocken",
-    "profile": "Rund & charaktervoll",
-    "featured": false
-  },
-  {
-    "id": "W0103",
-    "winery": "Weingut Daniel Mattern",
-    "region": "Rheinhessen",
-    "name": "Hop & Grape Perlwein / Secco",
-    "vintage": 2024,
-    "availability": "Direkt verfügbar",
-    "price": 13.9,
-    "volume": 0.75,
-    "unitPrice": 18.53,
-    "category": "Prickelnd",
-    "grape": "Cuvée",
-    "style": "Perlwein",
-    "profile": "Prickelnd",
     "featured": false
   },
   {

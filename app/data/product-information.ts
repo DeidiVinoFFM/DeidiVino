@@ -283,13 +283,6 @@ const productInformation: Record<string,Partial<ProductInformation>> = {
       "salt": "<0,01g"
     }
   },
-  "W0082": {
-    "alcohol": "13,0 % vol.",
-    "allergens": "Enthält Sulfite",
-    "producer": "Weingut Christian Bamberger – Steinhardter Hof, Kreuznacher Straße 2, 55566 Bad Sobernheim, Deutschland",
-    "sourceLabel": "Fotografiertes Rücketikett des Riesling Vulkangestein 2021",
-    "verification": "verified"
-  },
   "W0167": {
     "alcohol": "12,0% vol",
     "ingredients": "Trauben, Saccharose, Konservierungsstoffe: Sulfite, L-Ascorbinsäure, Stabilisator: Metaweinsäure, Kohlendioxid",
@@ -334,30 +327,6 @@ const productInformation: Record<string,Partial<ProductInformation>> = {
     "producer": "Weingut Daniel Mattern, 67582 Mettenheim, Deutschland",
     "sourceLabel": "Fotografiertes Rücketikett des Sauvignon Blanc / Chardonnay trocken 2019 (Assemblage Réserve)",
     "verification": "verified"
-  },
-  "W0099": {
-    "alcohol": "13,0 % vol.",
-    "allergens": "Enthält Sulfite",
-    "producer": "Weingut Daniel Mattern, 67582 Mettenheim, Deutschland",
-    "sourceLabel": "Fotografiertes Rücketikett des Dittelsheim Chardonnay trocken 2021",
-    "verification": "verified"
-  },
-  "W0103": {
-    "alcohol": "12,7 % vol.",
-    "ingredients": "Trauben, Saccharose, Hopfen, Konservierungsstoffe: Sulfite und L-Ascorbinsäure (E300), Gas und Packgas: Kohlendioxid (E290)",
-    "allergens": "Enthält Sulfite",
-    "producer": "Daniel Mattern, 67582 Mettenheim, Deutschland",
-    "sourceLabel": "Fotografiertes Rücketikett und zugehöriges E-Label der angebotenen Flasche (Los HG/05/25)",
-    "verification": "verified",
-    "nutrition": {
-      "energy": "318 kJ / 77 kcal",
-      "fat": "< 0,1 g",
-      "saturates": "< 0,1 g",
-      "carbohydrates": "1,7 g",
-      "sugars": "0,9 g",
-      "protein": "< 0,1 g",
-      "salt": "< 0,1 g"
-    }
   },
   "W0097": {
     "alcohol": "11,5 % vol.",

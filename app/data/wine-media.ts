@@ -105,10 +105,6 @@ export const wineMedia: Partial<Record<string,WineMedia>> = {
     "src": "/wine-images/W0170.webp",
     "alt": "Rendezvous mit Rosamunde 2025 von Weingut Christian Bamberger"
   },
-  "W0082": {
-    "src": "/wine-images/W0082.webp",
-    "alt": "Riesling Vulkangestein Trocken 2021 von Weingut Christian Bamberger"
-  },
   "W0167": {
     "src": "/wine-images/W0167.webp",
     "alt": "Scheurebe Don´t be shy 2025 von Weingut Christian Bamberger"
@@ -128,14 +124,6 @@ export const wineMedia: Partial<Record<string,WineMedia>> = {
   "W0100": {
     "src": "/wine-images/W0100.webp",
     "alt": "Dittelsheimer Assemblage Réserve 2019 von Weingut Daniel Mattern"
-  },
-  "W0099": {
-    "src": "/wine-images/W0099.webp",
-    "alt": "Dittelsheimer Chardonnay Reserve 2021 von Weingut Daniel Mattern"
-  },
-  "W0103": {
-    "src": "/wine-images/W0103.webp",
-    "alt": "Hop & Grape Perlwein / Secco 2024 von Weingut Daniel Mattern"
   },
   "W0097": {
     "src": "/wine-images/W0097.webp",
