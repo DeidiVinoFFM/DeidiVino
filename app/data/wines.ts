@@ -1,6 +1,6 @@
 // Von DeidiVino lokal erzeugt. Nur freigegebene Weine mit Bestand werden veröffentlicht.
 export type Wine = { id:string; winery:string; region:string; name:string; vintage:number|string; availability:"Direkt verfügbar"|"Nur noch wenige Flaschen"|"Nur noch 1 Flasche"; price:number; volume:number; unitPrice:number; category:string; grape:string; style:string; profile:string; featured:boolean; };
-export const inventoryAsOf = "17.12.2026";
+export const inventoryAsOf = "22.12.2026";
 export const wines: Wine[] = [
   {
     "id": "W0151",
@@ -12,7 +12,7 @@ export const wines: Wine[] = [
     "price": 14.95,
     "volume": 0.75,
     "unitPrice": 19.93,
-    "category": "Deutscher Qualitätswein",
+    "category": "Weißwein",
     "grape": "Chardonnay",
     "style": "Trocken",
     "profile": "Harmonisch mit cremigem Schmelz, feiner Würze und lebendiger Säure.",
@@ -28,7 +28,7 @@ export const wines: Wine[] = [
     "price": 11.5,
     "volume": 0.75,
     "unitPrice": 15.33,
-    "category": "Deutscher Qualitätswein",
+    "category": "Rotwein",
     "grape": "Cuvée",
     "style": "trocken",
     "profile": "Kräftige Cabernet-Aromatik mit reifer Cassis, Brombeere und saftiger Schwarzkirsche. Feinwürzig mit samtigen Tanninen.",
@@ -44,7 +44,7 @@ export const wines: Wine[] = [
     "price": 15.8,
     "volume": 0.75,
     "unitPrice": 21.07,
-    "category": "Deutscher Qualitätswein",
+    "category": "Rotwein",
     "grape": "Cabernet Dorsa, Cabernet Sauvignon, Merlot, Syrah",
     "style": "Trocken",
     "profile": "Tiefdunkler Rotwein mit dichter Struktur und aromatischen dunklen Beeren, trocken und elegant.",
@@ -348,10 +348,10 @@ export const wines: Wine[] = [
     "price": 8.5,
     "volume": 0.75,
     "unitPrice": 11.33,
-    "category": "Deutscher Qualitätswein",
+    "category": "Weißwein",
     "grape": "Cuvée",
     "style": "Trocken",
-    "profile": "Deutscher Qualitätswein",
+    "profile": "Weißwein",
     "featured": false
   },
   {
@@ -364,7 +364,7 @@ export const wines: Wine[] = [
     "price": 9.5,
     "volume": 0.75,
     "unitPrice": 12.67,
-    "category": "Deutscher Qualitätswein",
+    "category": "Weißwein",
     "grape": "Sauvignon Blanc, Scheurebe",
     "style": "Trocken",
     "profile": "Anklänge von Cassis, Stachelbeeren, Limetten, Apfel, Kiwi, Mandarinen, Gras, Brennnessel, Zitronenmelisse und Holunder. Am Gaumen knackig mit schöner Frucht und zarter Würze.",
@@ -428,10 +428,10 @@ export const wines: Wine[] = [
     "price": 9.5,
     "volume": 0.75,
     "unitPrice": 12.67,
-    "category": "Deutscher Qualitätswein",
+    "category": "Weißwein",
     "grape": "Scheurebe",
     "style": "Trocken",
-    "profile": "Deutscher Qualitätswein",
+    "profile": "Weißwein",
     "featured": false
   },
   {
@@ -952,7 +952,7 @@ export const wines: Wine[] = [
     "region": "Mosel",
     "name": "Niederberg Helden Riesling Spätlese",
     "vintage": 2025,
-    "availability": "Direkt verfügbar",
+    "availability": "Nur noch wenige Flaschen",
     "price": 14.0,
     "volume": 0.75,
     "unitPrice": 18.67,

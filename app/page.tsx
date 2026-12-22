@@ -34,6 +34,8 @@ import { wineDescriptions } from "./data/wine-details";
 import { wineMedia } from "./data/wine-media";
 import { wineryProfiles, type WineryProfile } from "./data/wineries";
 import { inventoryAsOf, wines, type Wine } from "./data/wines";
+import DeidiVinoPicks from "./data/deidivino-picks.js";
+import { selectedWinePlan } from "./data/selected-wine-plan";
 import { productInformationFor } from "./data/product-information";
 import { wineRatings } from "./data/ratings";
 import { siteConfig } from "./site-config";
@@ -155,6 +157,7 @@ function WineCard({
   onShowWine,
   onShowWinery,
   featureLabel,
+  featureNote,
 }: {
   wine: Wine;
   selected: boolean;
@@ -162,6 +165,7 @@ function WineCard({
   onShowWine: () => void;
   onShowWinery: () => void;
   featureLabel?: string;
+  featureNote?: string;
 }) {
   const media = wineMedia[wine.id];
   const availabilityClass =
@@ -196,6 +200,7 @@ function WineCard({
 
       <div className="wine-card-copy">
         {featureLabel && <span className="feature-label">{featureLabel}</span>}
+        {featureNote && <p className="wine-feature-note">{featureNote}</p>}
 
         <p className="winery-name">
           <button type="button" onClick={onShowWinery}>
@@ -277,7 +282,15 @@ export default function Home() {
     "idle" | "all" | "email" | "subject" | "body" | "error"
   >("idle");
 
-  const featuredWines = wines.filter((wine) => wine.featured);
+  // DeidiVino: persönliche Empfehlungen aus der App (v1)
+  const [featureDay, setFeatureDay] = useState(selectedWinePlan.day);
+  useEffect(() => {
+    const refresh = () => setFeatureDay(DeidiVinoPicks.berlinDay());
+    refresh();
+    const timer = window.setInterval(refresh, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const featuredWines = DeidiVinoPicks.select(wines, selectedWinePlan, featureDay);
   const wineryCount = new Set(wines.map((wine) => wine.winery)).size;
   const minPrice = Math.min(...wines.map((wine) => wine.price));
   const maxPrice = Math.max(...wines.map((wine) => wine.price));
@@ -518,7 +531,7 @@ export default function Home() {
             />
           </a>
           <nav aria-label="Hauptnavigation">
-            <a href="#empfehlungen" onClick={(event) => { event.preventDefault(); scrollToSection("empfehlungen"); }}>Favoriten</a>
+            {featuredWines.length > 0 && <a href="#empfehlungen" onClick={(event) => { event.preventDefault(); scrollToSection("empfehlungen"); }}>Ausgewählte Weine</a>}
             <a href="#weine" onClick={(event) => { event.preventDefault(); scrollToSection("weine"); }}>Weine entdecken</a>
             <a href="#beratung" onClick={(event) => { event.preventDefault(); scrollToSection("beratung"); }}>Persönliche Beratung</a>
             <button className="nav-wishlist" type="button" onClick={() => setWishlistOpen(true)}>
@@ -584,11 +597,11 @@ export default function Home() {
           </figure>
         </section>
 
-        <section id="empfehlungen" className="section page-width" aria-labelledby="featured-heading">
+        {featuredWines.length > 0 && <section id="empfehlungen" className="section page-width" aria-labelledby="featured-heading">
           <div className="section-heading">
             <div>
               <p className="eyebrow dark">Meine Favoriten für Dich</p>
-              <h2 id="featured-heading">Meine persönlichen Weinempfehlungen</h2>
+              <h2 id="featured-heading">Ausgewählte Weine</h2>
             </div>
             <p>
               Mal frisch und leicht, mal mit Tiefe und besonderer Herkunft: Diese Weine
@@ -597,7 +610,7 @@ export default function Home() {
             </p>
           </div>
           <div className="featured-grid">
-            {featuredWines.map((wine) => (
+            {featuredWines.map(({ wine, note, personal }) => (
               <WineCard
                 key={wine.id}
                 wine={wine}
@@ -605,11 +618,12 @@ export default function Home() {
                 onToggle={() => toggleWine(wine.id)}
                 onShowWine={() => setActiveWine(wine)}
                 onShowWinery={() => setActiveWinery(wineryProfiles[wine.winery])}
-                featureLabel={featuredLabels[wine.id]}
+                featureLabel={personal ? "Persönliche Empfehlung" : selectedWinePlan.enabled ? undefined : featuredLabels[wine.id]}
+                featureNote={note}
               />
             ))}
           </div>
-        </section>
+        </section>}
 
         <section id="entdecken" className="discovery-section page-width" aria-labelledby="discovery-heading">
           <div className="section-heading compact">
