@@ -9,15 +9,15 @@ export const selectedWinePlan = {
       "until": "2027-01-31"
     },
     {
-      "id": "W0151",
+      "id": "W0111",
       "note": "",
       "until": "2027-01-31"
     }
   ],
   "pool": [
     "W0057",
-    "W0111",
     "W0149",
+    "W0151",
     "W0172"
   ]
 };
