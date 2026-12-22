@@ -1,7 +1,7 @@
 export const selectedWinePlan = {
   "version": 1,
   "enabled": true,
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "pins": [
     {
       "id": "W0031",
@@ -14,10 +14,9 @@ export const selectedWinePlan = {
       "until": "2027-01-31"
     }
   ],
-  "pool": [
-    "W0057",
-    "W0149",
-    "W0151",
-    "W0172"
-  ]
+  "pool": [],
+  "pool_mode": "all",
+  "title_mode": "fixed",
+  "title": "Weine fürs Fest und Neujahr",
+  "theme": "fest"
 };

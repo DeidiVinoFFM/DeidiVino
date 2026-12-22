@@ -282,7 +282,7 @@ export default function Home() {
     "idle" | "all" | "email" | "subject" | "body" | "error"
   >("idle");
 
-  // DeidiVino: persönliche Empfehlungen aus der App (v1)
+  // DeidiVino: Ausgewählte Weine aus der App (v2)
   const [featureDay, setFeatureDay] = useState(selectedWinePlan.day);
   useEffect(() => {
     const refresh = () => setFeatureDay(DeidiVinoPicks.berlinDay());
@@ -601,7 +601,7 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <p className="eyebrow dark">Meine Favoriten für Dich</p>
-              <h2 id="featured-heading">Ausgewählte Weine</h2>
+              <h2 id="featured-heading" style={{ overflowWrap: "anywhere", textWrap: "balance" }}>{DeidiVinoPicks.heading(selectedWinePlan, featureDay)}</h2>
             </div>
             <p>
               Mal frisch und leicht, mal mit Tiefe und besonderer Herkunft: Diese Weine
@@ -610,7 +610,7 @@ export default function Home() {
             </p>
           </div>
           <div className="featured-grid">
-            {featuredWines.map(({ wine, note, personal }) => (
+            {featuredWines.map(({ wine, note }) => (
               <WineCard
                 key={wine.id}
                 wine={wine}
@@ -618,7 +618,7 @@ export default function Home() {
                 onToggle={() => toggleWine(wine.id)}
                 onShowWine={() => setActiveWine(wine)}
                 onShowWinery={() => setActiveWinery(wineryProfiles[wine.winery])}
-                featureLabel={personal ? "Persönliche Empfehlung" : selectedWinePlan.enabled ? undefined : featuredLabels[wine.id]}
+                featureLabel={selectedWinePlan.enabled ? undefined : featuredLabels[wine.id]}
                 featureNote={note}
               />
             ))}
